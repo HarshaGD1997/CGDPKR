@@ -1,4 +1,5 @@
 #include "Game.hpp"
+#include "MenuState.hpp"
 #include <iostream>
 
 Game::Game() : running(false), window(nullptr), renderer(nullptr) {}
@@ -12,7 +13,7 @@ bool Game::init(const std::string& title, int width, int height) {
 		return false;
 	}	
 
-	window = SDL_CreateWindow(title.c_str(), width, height, 0);
+	window = SDL_CreateWindow(title.c_str(), width, height, SDL_WINDOW_RESIZABLE);
 	if(!window){
 		std::cerr << "Window creation failed" << std::endl;
 		return false;	
@@ -23,6 +24,8 @@ bool Game::init(const std::string& title, int width, int height) {
 		std::cerr << "Renderer failed" << std::endl;
 		return false;
 	}
+	currentState = new MenuState(renderer, this);
+
 
 	running = true;
 	return true;
@@ -46,13 +49,18 @@ void Game::handleEvents(){
 		if(event.type == SDL_EVENT_QUIT) {
 			running = false;
 		}
+		if(currentState){
+			currentState->handleEvents(event);
+		}
 	}
 
 }
 
 
 void Game::update(){
-
+	if(currentState){
+		currentState->update();
+	}
 }
 
 
@@ -60,11 +68,33 @@ void Game::render() {
 	
 	SDL_SetRenderDrawColor(renderer, 0, 100, 9, 255);
 	SDL_RenderClear(renderer);
+
+	if(currentState){
+		currentState->render(renderer);
+	}
+
 	SDL_RenderPresent(renderer);
 	
 }
 
+void Game::changeState(State* newState){
+	if(currentState){
+		delete currentState;
+	}
+	currentState = newState;
+}
+
+void Game::quit(){
+	running = false;
+}
+
 void Game::clean(){
+
+	if(currentState){
+		delete currentState;
+		currentState = nullptr;
+	}
+
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);
 	SDL_Quit();

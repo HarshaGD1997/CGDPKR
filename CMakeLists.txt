@@ -12,6 +12,7 @@ add_compile_options(-Wall -Wextra)
 
 #Find SDL3
 find_package(SDL3 REQUIRED)
+find_package(SDL3_ttf REQUIRED)
 
 #Include directory for headers
 include_directories(include)
@@ -23,4 +24,4 @@ file(GLOB_RECURSE SOURCES "src/*.cpp")
 add_executable(${PROJECT_NAME} ${SOURCES})
 
 #Link SDL3
-target_link_libraries(${PROJECT_NAME} PRIVATE SDL3::SDL3)
+target_link_libraries(${PROJECT_NAME} PRIVATE SDL3::SDL3 SDL3_ttf::SDL3_ttf)
