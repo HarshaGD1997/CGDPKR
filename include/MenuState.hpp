@@ -7,7 +7,7 @@
 
 class MenuState : public State {
 public:
-    MenuState(SDL_Renderer* renderer, Game* game);
+    MenuState(SDL_Window* window, SDL_Renderer* renderer, Game* game);
     ~MenuState();
 
     void handleEvents(SDL_Event& event) override;
@@ -15,9 +15,12 @@ public:
     void render(SDL_Renderer* renderer) override;
 
 private:
+    int height, width;
+    SDL_Window* window;
     SDL_Renderer* renderer;   
     Game* game;
     std::vector<MenuItem*> items;
     int selectedIndex;
     TTF_Font* font;
+    void createItem(int width, int height);
 };

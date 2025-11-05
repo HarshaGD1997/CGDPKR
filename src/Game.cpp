@@ -24,7 +24,7 @@ bool Game::init(const std::string& title, int width, int height) {
 		std::cerr << "Renderer failed" << std::endl;
 		return false;
 	}
-	currentState = new MenuState(renderer, this);
+	currentState = new MenuState(window,renderer, this);
 
 
 	running = true;
