@@ -9,17 +9,10 @@
 MenuState::MenuState(SDL_Window* window, SDL_Renderer* renderer, Game* game)
     : renderer(renderer), game(game), selectedIndex(0), window(window)
 {
-   if (!TTF_Init())
-	{
-    	std::cerr << "TTF Init Error: " << std::endl;
-	}
 
-
-    font = TTF_OpenFont("../assets/28DaysLater.ttf", 48);
-
-    if (!font)
-    {
-        std::cerr << "TTF_OpenFont Error: " <<  std::endl;
+    font = game->sharedFont;
+    if(!font){
+        std::cerr << "Font failed at MenuState" << std::endl;
     }
 
     SDL_GetWindowSize(window, &width, &height);
@@ -32,9 +25,6 @@ MenuState::~MenuState()
 {
     for (auto p : items)
         delete p;
-
-    if (font)
-        TTF_CloseFont(font);
 }
 
 void MenuState::createItem(int width, int height){
@@ -120,7 +110,6 @@ void MenuState::handleEvents(SDL_Event& event)
 
 void MenuState::update()
 {
-    // For future animations
 }
 
 void MenuState::render(SDL_Renderer* renderer)

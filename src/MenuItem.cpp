@@ -9,12 +9,13 @@ MenuItem::MenuItem(const std::string& text, float x, float y, TTF_Font* font, SD
 	if(!surface){
 		std::cerr << "Surface creation failed";
 	}
-	texture = SDL_CreateTextureFromSurface(renderer, surface);
-
+	
 	float w = surface->w;
 	float h = surface->h;
 
 	rect = {x, y, w, h};
+	texture = SDL_CreateTextureFromSurface(renderer, surface);
+
 	SDL_DestroySurface(surface);
 
 }

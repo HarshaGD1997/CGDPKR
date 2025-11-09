@@ -1,10 +1,25 @@
 #include "Game.hpp"
 #include "MenuState.hpp"
+#include <SDL3_ttf/SDL_ttf.h>
 #include <iostream>
 
-Game::Game() : running(false), window(nullptr), renderer(nullptr) {}
+Game::Game() : running(false), window(nullptr), renderer(nullptr) {
+	if(!TTF_Init()){
+		std::cerr << "TTF init failed " << std::endl;
+	}
 
-Game::~Game() {}
+	sharedFont = TTF_OpenFont("../assets/28DaysLater.ttf",48);
+    if (!sharedFont)
+    {
+        std::cerr << "TTF_OpenFont Error: " <<  std::endl;
+    }
+}
+
+Game::~Game() {
+	if(sharedFont){
+		TTF_CloseFont(sharedFont);
+	}
+}
 
 bool Game::init(const std::string& title, int width, int height) {
 
@@ -25,6 +40,7 @@ bool Game::init(const std::string& title, int width, int height) {
 		return false;
 	}
 	currentState = new MenuState(window,renderer, this);
+
 
 
 	running = true;

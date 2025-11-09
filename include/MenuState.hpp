@@ -19,8 +19,8 @@ private:
     SDL_Window* window;
     SDL_Renderer* renderer;   
     Game* game;
+    TTF_Font* font;
     std::vector<MenuItem*> items;
     int selectedIndex;
-    TTF_Font* font;
     void createItem(int width, int height);
 };
