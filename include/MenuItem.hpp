@@ -11,6 +11,7 @@ public:
 	void render(SDL_Renderer* renderer, bool hightlighted);
 	bool isMouseOver(int mx, int my);
 	const std::string& getText() const;
+	void setPosition(float newX, float newY);
 
 private:
 	std::string label;
