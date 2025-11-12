@@ -68,6 +68,7 @@ void Game::handleEvents(){
 		if(currentState){
 			currentState->handleEvents(event);
 		}
+
 	}
 
 }
@@ -105,6 +106,7 @@ void Game::quit(){
 }
 
 void Game::clean(){
+
 
 	if(currentState){
 		delete currentState;

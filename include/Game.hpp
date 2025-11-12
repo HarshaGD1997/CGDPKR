@@ -3,7 +3,8 @@
 #include <SDL3/SDL.h>
 #include <SDL3_ttf/SDL_ttf.h>
 #include <string>
-
+#include "MenuItem.hpp"
+#include <vector>
 
 class Game{
 public:
@@ -25,7 +26,6 @@ private:
 	SDL_Window* window;
 	SDL_Renderer* renderer;
 	State* currentState;
-
 
 	
 

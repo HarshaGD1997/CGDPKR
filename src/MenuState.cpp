@@ -63,7 +63,7 @@ void MenuState::handleEvents(SDL_Event& event)
         }
         else if (sel == "Settings")
         {
-            game->changeState(new SettingsState(renderer, game));
+            game->changeState(new SettingsState(window, renderer, game));
         }
         else if (sel == "Exit")
         {
